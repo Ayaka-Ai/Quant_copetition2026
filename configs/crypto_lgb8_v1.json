@@ -1,0 +1,27 @@
+{
+  "validation_start": "2026-05-10",
+  "test_start": "2026-08-11",
+  "test_end_exclusive": "2026-11-12",
+  "entry_lag_bars": 1,
+  "holding_bars": 5,
+  "top_k": 4,
+  "fee_bps_one_way": [0, 10, 20],
+  "primary_fee_bps": 10,
+  "fixed_score_columns": ["7d_return", "60d_return", "20d_trend_slope_norm", "close_dist_sma20", "close_dist_sma50", "60d_min_max_position", "di_spread_14"],
+  "max_rounds": 200,
+  "early_stopping_rounds": 20,
+  "model": {
+    "objective": "regression",
+    "metric": "l2",
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_data_in_leaf": 100,
+    "lambda_l2": 10.0,
+    "num_threads": 2,
+    "seed": 42,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  }
+}

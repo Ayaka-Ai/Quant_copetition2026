@@ -1,5 +1,29 @@
 # Quant_copetition2026
-量化比赛的策略研究、数据适配与本地模拟回测代码。美股策略、因子、风控和账户模块由本项目实现；加密资产的30条Qlib公式另提供字段盘点与6个价格因子的合成数据复现入口，见 [加密因子字段与复现](docs/加密因子字段与复现.md)。真实加密数据映射与统一IC检验尚待完成。独立股票因子导出工具见 [factor-tools](factor-tools/README.md)。
+量化比赛的策略研究、数据适配与本地模拟回测代码。美股和加密研究各有运行入口。加密资产的30条Qlib公式见 [加密因子字段与复现](docs/加密因子字段与复现.md)，前8个因子另有真实行情复算和5日策略对照。独立股票因子导出工具见 [factor-tools](factor-tools/README.md)。
+
+## 加密八因子策略对照
+
+使用 Python 3.11 独立环境，从仓库根目录运行。行情 CSV 需包含 `date, token, open, high, low, close`，每个币种使用相同的连续日历。`--output` 指向空目录或新目录。
+
+```sh
+python -m pip install -r requirements-crypto-model.txt
+python -m examples.run_crypto_lgb8 --prices data/binance_ohlcv_daily.csv --output outputs/crypto_lgb8_v1
+```
+
+入口从价格重算八个因子，使用固定的 [配置](configs/crypto_lgb8_v1.json)。分数使用截至 `t−1` 的日线，收益标签用 `t+1` 开盘到 `t+6` 开盘。训练和验证各剔除在下一段开始时尚未形成的标签。一次训练后冻结模型，每5个自然日调仓。比较12币等权、固定分数选4币和LightGBM选4币。固定分数取七个有方向的指标排名均值，ADX由模型学习。第4名并列时主结果按币种代码排序，另将剩余仓位均分给并列币种作敏感性对照。费用按买卖各10bp计入主结果，另计算0和20bp。期末按开盘价估值。
+
+本次使用团队已有的12币样本，训练5,124行，验证1,044行，生成1,116条后段预测，模拟18次调仓。单边10bp结果如下。
+
+| 方案 | 扣模拟手续费收益 | 最大回撤 |
+|---|---:|---:|
+| 12币等权 | +18.35% | 26.84% |
+| 固定打分选4币 | −3.79% | 32.23% |
+| LightGBM选4币，按代码处理并列 | +23.50% | 26.01% |
+| LightGBM，平分并列仓位 | +9.62% | 27.03% |
+
+验证集选中第1轮。18次调仓中16次出现模型第4名并列，其中2次所有分数相同。79个共同可评价日上，固定分数和模型的平均 Rank IC 分别为−0.0964和−0.0257。每日 IC 的5日收益窗口相互重叠。模型对等权的历史领先依赖并列分配方式，尚缺稳定优势的证据。该区间已用于团队研究，行情日线边界与实际可得时间待确认，模拟费用未包含滑点。模型、分数、账目、IC及费用情景由本地运行生成，结果入口为 `summary.json`。
+
+训练与早停分别使用 LightGBM 的 [`train`](https://lightgbm.readthedocs.io/en/v4.6.0/pythonapi/lightgbm.train.html) 和 [`early_stopping`](https://lightgbm.readthedocs.io/en/v4.6.0/pythonapi/lightgbm.early_stopping.html) 接口。
 
 ## 美股策略快速开始
 
