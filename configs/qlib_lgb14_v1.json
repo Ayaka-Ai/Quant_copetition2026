@@ -1,0 +1,39 @@
+{
+  "schema_version": "qlib_lgb14_research_1.0",
+  "registered_on_hkt": "2026-11-20",
+  "factor_config_file": "multifactor_public_v1.json",
+  "factor_config_sha256": "c4808b5c1dbd15aa5a0cb97301f76e9e4698333984ce0acbf4f47112c46bd403",
+  "dropout_config_file": "dropout_public_v1.json",
+  "dropout_config_sha256": "b1ad038cba5c58f0344cc4505940ab947a6b56aa98d78fb980620e5b2f34e05e",
+  "features": "existing_14_sector_zscores_no_extra_fitted_preprocessing",
+  "sampling": "existing_weekly_signal_sessions_eligible_complete_factor_pool",
+  "label": "adjusted_open_t_plus_6_div_open_t_plus_1_minus_1",
+  "holding_intervals": 5,
+  "segments": {
+    "train": ["2025-02-01", "2026-01-01"],
+    "valid": ["2026-01-01", "2026-05-04"],
+    "test": ["2026-05-04", "2026-11-04"]
+  },
+  "segment_bounds": "start_inclusive_end_exclusive",
+  "fit_cutoff_utc": "2026-05-04T00:00:00+00:00",
+  "label_availability": "exit_session_modeled_daily_bar_available_at",
+  "purge": "train_labels_known_before_valid_start_and_valid_labels_known_before_fit_cutoff",
+  "model": {
+    "loss": "mse",
+    "num_boost_round": 200,
+    "early_stopping_rounds": 20,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_data_in_leaf": 100,
+    "lambda_l2": 10.0,
+    "num_threads": 2,
+    "seed": 20261120,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "portfolio": "same_stateful_topk_drop_and_execution_caps_for_all_three_scores",
+  "parameter_search_performed": false,
+  "independent_out_of_sample": false,
+  "broker_routing_enabled": false
+}

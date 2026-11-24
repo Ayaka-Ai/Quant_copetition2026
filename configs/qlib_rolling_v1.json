@@ -1,0 +1,18 @@
+{
+  "schema_version": "qlib_rolling_diagnostics_1.0",
+  "registered_on_hkt": "2026-11-24",
+  "parent_config_file": "qlib_lgb14_v1.json",
+  "parent_config_sha256": "681969ddb19620d5ec3ab3d158a4934c222a41c7573f739cb9d9671df9d8987a",
+  "baseline_output": "outputs/qlib_lgb14_20261120",
+  "retrain_step_trading_sessions": 20,
+  "rolling_type": "expanding_train_shift_validation_and_prediction_by_20_sessions",
+  "first_fold": "exact_parent_train_validation_and_model_parameters",
+  "model_holding_intervals": 5,
+  "diagnostic_horizons": [5, 10, 20],
+  "horizon_diagnostic_scope": "parent_train_and_validation_only_common_mature_pool",
+  "horizon_selected_from_diagnostics": false,
+  "portfolio_state": "continuous_across_model_updates_no_account_reset",
+  "parameter_search_performed": false,
+  "independent_out_of_sample": false,
+  "broker_routing_enabled": false
+}

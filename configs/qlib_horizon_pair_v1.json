@@ -1,0 +1,17 @@
+{
+  "schema_version": "qlib_horizon_pair_1.0",
+  "registered_on_hkt": "2026-11-24",
+  "parent_config_file": "qlib_lgb14_v1.json",
+  "parent_config_sha256": "681969ddb19620d5ec3ab3d158a4934c222a41c7573f739cb9d9671df9d8987a",
+  "horizons": [5, 20],
+  "common_learning_pool": "both_labels_complete_and_known_before_each_train_or_validation_boundary",
+  "prediction_pool": "all_current_eligible_rows_independent_of_future_labels",
+  "retrain_step_trading_sessions": 20,
+  "model_parameters": "unchanged_parent_parameters_for_both_horizons",
+  "portfolio_state": "continuous_across_retrains",
+  "forward_strategies": ["FIXED14", "QLIB_H5_MATCHED", "QLIB_H20_MATCHED"],
+  "forward_selection": "keep_all_three_no_winner_selected_from_historical_test",
+  "parameter_search_performed": false,
+  "independent_historical_test": false,
+  "broker_routing_enabled": false
+}
